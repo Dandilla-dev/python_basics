@@ -1,0 +1,17 @@
+#number to bool: 0 -> False, non-zero -> True
+print('===number to bool===')
+print(bool(0))
+print(bool(-1))
+print(bool(100))
+print(bool(-1))
+print(bool(3.5))
+print(bool(0.0))
+#str to bool: ('', "") -> False, rest ->True
+print('===str to bool===')
+print(bool(''))
+print(bool(""))
+print(bool('abc'))
+print(bool(' '))
+print(bool('0'))
+print(bool('True'))
+print(bool('False'))
