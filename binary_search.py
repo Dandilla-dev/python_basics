@@ -17,7 +17,7 @@ def binary_search(lst, item):
             left = mid + 1
         elif lst[mid] > item:
             right = mid - 1
-    return -1
+    return -left-1
 
 lst = fill_random_integer(10, 1, 20)
 print(f'Origin list = {lst}')
