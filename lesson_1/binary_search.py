@@ -1,4 +1,5 @@
-import random
+import random, time
+from time import perf_counter
 
 def fill_random_integer(length:int, start:int, stop:int) -> list[int]:
     res = []
@@ -35,3 +36,6 @@ print(f'Index = {index}')
 #             arr[i+1] = tmp
 #
 # print(arr)
+
+
+
