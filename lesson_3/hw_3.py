@@ -53,7 +53,7 @@ print(find_severely_delayed(trains_none))
 
 print('**********Fourth Task**********')
 def analyze_sensor_log(sensor, *readings, lower=0, upper=100, warnings=None, **metadata):
-    print({sensor})
+    print(sensor)
     valid_readings = []
     if warnings is None:
         warnings = []
