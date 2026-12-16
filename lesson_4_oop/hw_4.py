@@ -125,7 +125,9 @@ def find_common_slots(availability):
             return None
 
     all_slots = list(availability.values())
-    common = all_slots[0].intersection(*all_slots[1:])
+    common = set(all_slots[0])
+    for slots in all_slots[1:]:
+        common = common & slots
     return sorted(common)
 
 
@@ -143,6 +145,12 @@ print(find_common_slots({"Anna": ["09:00"]}))
 
 
 # ========FOURTH TASK=============
+
+def sort_key(pair):
+    name = pair[0]
+    count = pair[1]
+    return (-count, name)
+
 
 def recommend_friends(network, user, blocked):
     if not isinstance(network, dict):
@@ -170,7 +178,7 @@ def recommend_friends(network, user, blocked):
                 continue
             mutual[candidate] = mutual.get(candidate, 0) + 1
 
-    return sorted(mutual.items(), key=lambda pair: (-pair[1], pair[0]))
+    return sorted(mutual.items(), key=sort_key)
 
 
 network = {
