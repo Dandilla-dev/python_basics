@@ -83,7 +83,7 @@ class BankAccount:
     def __init__(self,owner):
         self.owner = owner
         self._balance = 0
-        self.history = []
+        self._history = []
 
     @property
     def balance(self):
@@ -93,18 +93,18 @@ class BankAccount:
         if amount <= 0:
             return False
         self._balance += amount
-        self.history.append(f"Deposit: {amount}")
+        self._history.append(f"Deposit: {amount}")
         return True
 
     def withdraw(self, amount):
         if amount <= 0 or amount > self._balance:
             return False
         self._balance -= amount
-        self.history.append(f"Withdraw: {amount}")
+        self._history.append(f"Withdraw: {amount}")
         return True
 
     def get_history(self):
-        return self.history
+        return self._history[:]
 
 acc1 = BankAccount("Jack")
 acc2 = BankAccount("John")
