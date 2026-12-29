@@ -85,10 +85,21 @@ class MySet:
         return self._size
 
     def remove(self,element):
-        pass
+        index = self._get_bucket_index(element)
+        bucket = self._buckets[index]
+        if element in bucket:
+            bucket.remove(element)
+            self._size -= 1
+            return True
+        return False
+
 
     def __contains__(self, element):
-        pass
+        index = self._get_bucket_index(element)
+        bucket = self._buckets[index]
+        if element in bucket:
+            return True
+        return False
 
 
     def __iter__(self):
@@ -96,9 +107,33 @@ class MySet:
             for e in bucket:
                 yield e
 
+    def union(self, other):
+        new_set = MySet()
+        for element in self:
+            new_set.add(element)
+        for element in other:
+            new_set.add(element)
+        return new_set
 
+    def intersection(self, other):
+        new_set = MySet()
+        for element in self:
+            if element in other:
+                new_set.add(element)
+        return new_set
 
+    def difference(self, other):
+        new_set = MySet()
+        for element in self:
+            if element not in other:
+                new_set.add(element)
+        return new_set
 
+    def is_subset(self, other):
+        for element in self:
+            if element not in other:
+                return False
+        return True
 
 
 my_set = MySet()
